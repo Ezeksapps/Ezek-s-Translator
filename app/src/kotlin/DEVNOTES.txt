@@ -1,0 +1,34 @@
+Kotlin has a keyword 'it', which is NOT 'iterator'
+'it' is an implicit name for single-param lambda expressions
+(like 'this' is an implicit name to refer to a specific instance of a class)
+
+Kotlin lambdas don't have a capture list, all vars are auto-captured from the surrounding scope
+
+Kotlin lambda syntax:
+
+val add = { a: Int, b: Int ->
+    a + b;
+}
+
+lambdas have no return, what it returns is whatever is on its last line
+
+(single param lambdas where the param isn't manually defined will have the param identified by 'it')
+
+Kotlin also has anonymous funcs, which are just funcs w/ no name. These seem to behave much more like C++ lamdas,
+still no capture list though:
+
+val multiply = fun (a : Int, b : Int) : Int {
+    return a * b;
+}
+
+equivalent to:
+
+int multiply = [](int a, int b) -> int { return a * b; }
+
+When passing a lambda as an arg to a func, if the lambda is the final/only param, it can be left outside of the brackets
+
+
+a suspend func is called from a coroutine. 'suspend' means that the func can pause
+execution w/o blocking the thread
+
+.also() executes a lambda but returns the original object
