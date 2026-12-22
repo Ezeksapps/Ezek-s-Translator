@@ -10,7 +10,19 @@ android {
     // This is the internally-used app namespace for generated classes
     namespace  = "ezek.ezekstranslator"
 
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
+
+    sourceSets {
+        getByName("main") {
+            manifest.srcFile("src/AndroidManifest.xml")
+            kotlin.directories += "src/kotlin"
+            res.srcDirs("src/res")
+        }
+    }
 
     /**
      * (from https://developer.android.com/build)
@@ -57,15 +69,19 @@ android {
 // dependencies not included by default in the main SDK
 dependencies {
 
+    // compose
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.runtime)
+    implementation(libs.androidx.ui)
+    implementation(libs.androidx.ui.graphics)
+    implementation(libs.androidx.compose.foundation)
+
     // dataStore
     implementation(libs.androidx.datastore.preferences)
 
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)
 
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
+    // activity compose
     implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.ui)
-    implementation(libs.androidx.ui.graphics)
 }

@@ -19,6 +19,17 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import android.os.Bundle
 
+import ezek.ezekstranslator.ui.setup.InitialDownloadSelectionScreen
+import ezek.ezekstranslator.ui.translator.TranslatorScreen
+
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import ezek.ezekstranslator.theme.ColorSchemes
+
 class MainActivity : ComponentActivity() {
 
     // TODO: dynamic themeing
@@ -28,10 +39,16 @@ class MainActivity : ComponentActivity() {
 
         enableEdgeToEdge();
 
-        // compose the given composable into the given Activity, this comosable will become the root view
-        SetContent {
-            if (userPrefs.isSetupCompleted()) TranslatorScreen();
-            else InitialDownloadSelectionScreen();
+        lifecycleScope.launch {
+            val setupCompleted = userPrefs.isSetupCompleted();
+
+            setContent {
+                // https://developer.android.com/develop/ui/compose/system/insets-ui
+                Box(modifier = Modifier.fillMaxSize().safeDrawingPadding().background(ColorSchemes.dark.windowBackground)) {
+                    if (setupCompleted) TranslatorScreen();
+                    else InitialDownloadSelectionScreen();
+                }
+            }
         }
     }
 }

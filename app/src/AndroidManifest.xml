@@ -3,27 +3,23 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
-
-    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
-    <uses-feature android:name="android.hardware.camera"     android:required="false" />
 
     <application
-        android:name="ezek.ezekstranslator.EzeksApplication"
+        android:name=".Translator"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="Ezek's Translator"
-        android:theme="@style/Theme.AndroidApp"
         android:requestLegacyExternalStorage="true"
-        tools:targetApi="36">
+        android:theme="@style/Theme.BaseTheme">
 
         <activity
             android:name=".MainActivity"
-            android:exported="false">
-            <!-- For now, external apps can't request anything from this one, so no intent filters needed -->
-            <!-- exported defines whether or not this Activity can be launched by other apps -->
+            android:exported="true">
+            <intent-filter> <!-- These two intents are required by android -->
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- exported defines whether or not this Activity can be launched by other apps, the launcher counts as an app -->
         </activity>
     </application>
 </manifest>
