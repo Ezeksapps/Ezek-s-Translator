@@ -1,0 +1,3 @@
+kotlin/structs/ holds data classes (Kotlin's equivalent to C/C++ struct)
+
+called structs instead of data because 'data' sounds to me like something more storage-related when it isn't

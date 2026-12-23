@@ -38,5 +38,14 @@ NOTE: Kotlin does not have ternaries, I'm probably never getting used to that
 https://developer.android.com/develop/ui/compose/modifiers-list
 https://developer.android.com/reference/kotlin/androidx/compose/foundation/clickable.modifier
 https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Arrangement
+https://developer.android.com/reference/kotlin/androidx/compose/foundation/text/BasicTextField.composable
+https://developer.android.com/develop/ui/compose/modifiers
+
+https://stackoverflow.com/questions/65368007/what-does-jetpack-compose-remember-actually-do-how-does-it-work-under-the-hood
+
+remember also seems to have a key as its first param, look into this further
 
 TODO: get current colour scheme instead of hardcoding all as dark theme
+TODO: Tidy up imports once in a while, use wildcards more and let R8 clean unused stuff out
+
+https://news.ycombinator.com/item?id=40742719

@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
 object Typography {
-    val standard: TextStyle = TextStyle(
+    val standard : TextStyle = TextStyle(
         color = ColorSchemes.dark.text,
         fontSize = 16.sp,
         fontFamily = FontFamily.Default,

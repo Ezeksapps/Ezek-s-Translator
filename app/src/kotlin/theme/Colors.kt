@@ -17,8 +17,8 @@ object ColorSchemes {
     val dark: ColorScheme = ColorScheme(
         Color(0xFF000000),
         Color(0xFFFFFFFF),
-        Color(0xFF0000FF),
-        Color(0xFF000000)
+        Color(0xFF000054),
+        Color(0xFF33302F)
     )
 
     val light : ColorScheme = ColorScheme(
