@@ -1,9 +1,9 @@
 package ezek.ezekstranslator.ui.setup
 
-import ezek.ezekstranslator.ui.components.Text
+import ezek.ezekstranslator.ui.components.Button
 import androidx.compose.runtime.Composable
 
 @Composable
 fun InitialDownloadSelectionScreen() {
-    Text("SETUP");
+    Button({},"Test");
 }

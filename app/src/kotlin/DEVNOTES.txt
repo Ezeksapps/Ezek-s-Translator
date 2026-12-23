@@ -32,3 +32,11 @@ a suspend func is called from a coroutine. 'suspend' means that the func can pau
 execution w/o blocking the thread
 
 .also() executes a lambda but returns the original object
+
+NOTE: Kotlin does not have ternaries, I'm probably never getting used to that
+
+https://developer.android.com/develop/ui/compose/modifiers-list
+https://developer.android.com/reference/kotlin/androidx/compose/foundation/clickable.modifier
+https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Arrangement
+
+TODO: get current colour scheme instead of hardcoding all as dark theme
