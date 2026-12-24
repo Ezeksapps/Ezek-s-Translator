@@ -45,7 +45,22 @@ https://stackoverflow.com/questions/65368007/what-does-jetpack-compose-remember-
 
 remember also seems to have a key as its first param, look into this further
 
+'when' replaces 'switch'
+syntax:
+
+when (var) {
+    <val1> -> <op>
+    <val2> -> <op>
+}
+
 TODO: get current colour scheme instead of hardcoding all as dark theme
 TODO: Tidy up imports once in a while, use wildcards more and let R8 clean unused stuff out
+TODO: Check if Kotlin has a constexpr equivalent
 
 https://news.ycombinator.com/item?id=40742719
+
+available model card should have:
+<source> -> <target>
+Model size in MiB
+On left side, then a tickbox on the right
+bottom of screen should have continue button

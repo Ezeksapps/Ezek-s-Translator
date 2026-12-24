@@ -14,12 +14,23 @@ import androidx.compose.ui.unit.sp
 object Typography {
     val standard : TextStyle = TextStyle(
         color = ColorSchemes.dark.text,
-        fontSize = 16.sp,
+        fontSize = 12.sp,
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Normal,
         fontStyle = FontStyle.Normal,
         letterSpacing = 0.sp,
         background = Color.Transparent,
         textDecoration = TextDecoration.None
-    )
+    );
+
+    val heading : TextStyle = TextStyle(
+        color = ColorSchemes.dark.text,
+        fontSize = 18.sp,
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.SemiBold,
+        fontStyle = FontStyle.Normal,
+        letterSpacing = 0.sp,
+        background = Color.Transparent,
+        textDecoration = TextDecoration.None
+    );
 }

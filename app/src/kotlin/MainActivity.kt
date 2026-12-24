@@ -43,10 +43,13 @@ class MainActivity : ComponentActivity() {
             val setupCompleted = userPrefs.isSetupCompleted();
 
             setContent {
-                // https://developer.android.com/develop/ui/compose/system/insets-ui
-                Box(modifier = Modifier.fillMaxSize().safeDrawingPadding().background(ColorSchemes.dark.windowBackground)) {
-                    if (setupCompleted) TranslatorScreen();
-                    else InitialDownloadSelectionScreen();
+                // https://developer.android.com/develop/ui/compose/system/insets-uis
+                // two boxes here since I still need the backgrounf to draw under the system bars
+                Box(modifier = Modifier.fillMaxSize().background(ColorSchemes.dark.windowBackground)) {
+                    Box (Modifier.fillMaxSize().safeDrawingPadding()) {
+                        if (setupCompleted) TranslatorScreen();
+                        else InitialDownloadSelectionScreen();
+                    }
                 }
             }
         }

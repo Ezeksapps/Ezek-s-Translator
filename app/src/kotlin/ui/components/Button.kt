@@ -26,7 +26,7 @@ fun Button(onClick : () -> Unit, text : String,
            textStyle   : TextStyle              = Typography.standard) {
     Row(
         Modifier.clip(RoundedCornerShape(4.dp))
-                .background(if (isFilled) ColorSchemes.dark.buttonFill else ColorSchemes.dark.windowBackground)
+                .then(if (isFilled) Modifier.background(ColorSchemes.dark.buttonFill) else Modifier)
                 .clickable(enabled = enabled, onClick = onClick)
                 .padding(8.dp /* horizontal */, 8.dp /* vertical */),
 
