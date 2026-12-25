@@ -19,14 +19,15 @@ import ezek.ezekstranslator.theme.Typography
 fun IconButton(onClick : () -> Unit, @DrawableRes iconResource : Int,
                isFilled    : Boolean                = true,
                enabled     : Boolean                = true,
+               modifier    : Modifier               = Modifier,
                arrangement : Arrangement.Horizontal = Arrangement.spacedBy(8.dp),
                textStyle   : TextStyle              = Typography.standard) {
 
     Row(
-        Modifier.clip(RoundedCornerShape(4.dp))
-        .then(if (isFilled) Modifier.background(ColorSchemes.dark.buttonFill) else Modifier)
-        .clickable(enabled = enabled, onClick = onClick)
-        .padding(8.dp /* horizontal */, 8.dp /* vertical */),
+        modifier.clip(RoundedCornerShape(4.dp))
+                .then(if (isFilled) Modifier.background(ColorSchemes.dark.buttonFill) else Modifier)
+                .clickable(enabled = enabled, onClick = onClick)
+                .padding(8.dp /* horizontal */, 8.dp /* vertical */),
 
         arrangement,                  // horizontal arrangement
         Alignment.CenterVertically,   // vertical alignment

@@ -20,6 +20,10 @@ import ezek.ezekstranslator.ui.components.AvailableModelCard
 
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+
+import ezek.ezekstranslator.Destinations
+import ezek.ezekstranslator.utils.navigateTo
+
 /*
  * Will later request the list of available models from the remote repo handler, for now use placeholder
  */
@@ -44,6 +48,7 @@ fun InitialDownloadSelectionScreen() {
         val scrollState = rememberScrollState();
 
         Box(Modifier.fillMaxWidth()
+                    .weight(1.0f)
                     .verticalScroll(
                         scrollState,
                         true,
@@ -68,45 +73,12 @@ fun InitialDownloadSelectionScreen() {
             }
         }
 
-        Row(Modifier.weight(1.0f)) {
+        Row() {
             if (selectedModels.size > 0) {
                 Button({}, "Download selected", true);
             }
-            else Button({}, "Continue", true);
+            else Button({ navigateTo(Destinations.DEST_TRANSLATOR_SCREEN); }, "Continue", true);
         }
 
     }
 }
-
-
-// The below will become the translation screen
-
-/*
-@Composable
-fun InitialDownloadSelectionScreen() {
-    Column() {
-        Row(
-            Modifier.fillMaxWidth()
-        ) {
-
-            var editBoxState : TextFieldState = rememberTextFieldState();
-
-            Button({}, "Test");
-            EditBox("Type here", editBoxState, Modifier.weight(1.0f));
-
-        }
-        Row (Modifier.fillMaxWidth()) {
-
-            var selectedLang by remember { mutableStateOf(AutoLang) }
-
-            LangDropdown(
-                selectedLang,
-                listOf( Lang("en", "English"), Lang("es", "Spanish"), Lang("ja", "Japanese") ),
-                onLangSelected = {
-                    lang ->
-                    selectedLang = lang;
-            });
-            IconButton({}, R.drawable.swap_horiz, false);
-        }
-    }
-}*/
