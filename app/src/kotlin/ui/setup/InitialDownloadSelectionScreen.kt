@@ -32,8 +32,14 @@ val placeholderModels : List<AvailableModel> = listOf(
 
 @Composable
 fun InitialDownloadSelectionScreen() {
-    Column(Modifier.fillMaxWidth()) {
-        Row(Modifier.fillMaxWidth()) { Text("Select translation model(s) to download, then press 'continue' to start the download(s)"); }
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth()) { Text("Select translation model(s) to download. If you don't want to install any right now, you can skip by pressing 'continue'"); }
+
+        /* --- Model list --- */
+
+        // https://stackoverflow.com/questions/68695461
+
+        var selectedModels  = remember { mutableStateListOf<AvailableModel>(); } // empty initially
 
         val scrollState = rememberScrollState();
 
@@ -49,12 +55,31 @@ fun InitialDownloadSelectionScreen() {
             Column(Modifier.fillMaxSize()) {
                 placeholderModels.forEach({
                     model ->
-                    AvailableModelCard(model);
+                    AvailableModelCard(
+                        model,
+                        selectedModels.contains(model),
+                        {
+                            ticked ->
+                            if (ticked) selectedModels.add(model);
+                            else selectedModels.remove(model);
+                        }
+                    );
                 });
             }
         }
+
+        Row(Modifier.weight(1.0f)) {
+            if (selectedModels.size > 0) {
+                Button({}, "Download selected", true);
+            }
+            else Button({}, "Continue", true);
+        }
+
     }
 }
+
+
+// The below will become the translation screen
 
 /*
 @Composable

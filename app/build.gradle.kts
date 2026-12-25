@@ -69,6 +69,10 @@ android {
 // dependencies not included by default in the main SDK
 dependencies {
 
+    // navigation 3
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.navigation3.runtime)
+
     // compose
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.runtime)

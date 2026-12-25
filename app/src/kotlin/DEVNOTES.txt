@@ -64,3 +64,5 @@ available model card should have:
 Model size in MiB
 On left side, then a tickbox on the right
 bottom of screen should have continue button
+
+https://stackoverflow.com/questions/43114367/

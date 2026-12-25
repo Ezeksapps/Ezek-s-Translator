@@ -29,6 +29,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import ezek.ezekstranslator.theme.ColorSchemes
+import ezek.ezekstranslator.utils.NavHost
+import ezek.ezekstranslator.utils.navigateTo
 
 class MainActivity : ComponentActivity() {
 
@@ -42,13 +44,15 @@ class MainActivity : ComponentActivity() {
         lifecycleScope.launch {
             val setupCompleted = userPrefs.isSetupCompleted();
 
+            if (setupCompleted) navigateTo(Destinations.DEST_TRANSLATOR_SCREEN);
+            else navigateTo(Destinations.DEST_SETUP_INIT_DOWNLOAD_SCREEN);
+
             setContent {
                 // https://developer.android.com/develop/ui/compose/system/insets-uis
-                // two boxes here since I still need the backgrounf to draw under the system bars
+                // two boxes here since I still need the backgroun to draw under the system bars
                 Box(modifier = Modifier.fillMaxSize().background(ColorSchemes.dark.windowBackground)) {
                     Box (Modifier.fillMaxSize().safeDrawingPadding()) {
-                        if (setupCompleted) TranslatorScreen();
-                        else InitialDownloadSelectionScreen();
+                        NavHost();
                     }
                 }
             }

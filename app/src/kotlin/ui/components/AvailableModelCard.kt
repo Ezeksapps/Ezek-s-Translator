@@ -11,7 +11,7 @@ import ezek.ezekstranslator.structs.AvailableModel
 import ezek.ezekstranslator.utils.getFileSizeInMiB
 
 @Composable
-fun AvailableModelCard(model : AvailableModel) {
+fun AvailableModelCard(model : AvailableModel, ticked : Boolean, onTickedChange : (Boolean) -> Unit) {
     Box(Modifier.fillMaxWidth()
                 .padding(8.dp /* Horizontal */, 4.dp /* Vertical */)
     ) {
@@ -25,7 +25,7 @@ fun AvailableModelCard(model : AvailableModel) {
             Column(Modifier.fillMaxHeight()
                            .weight(1.0f)
             ) {
-                Checkbox();
+                Tickbox(ticked, onTickedChange);
             }
         }
     }

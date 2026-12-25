@@ -8,17 +8,25 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.border
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.padding
+import ezek.ezekstranslator.R
 
 import androidx.compose.ui.Alignment
 
 // This will likely involve a remember mutableStateOf lambda, figure out how to deal with such a state as a param
 
 @Composable
-fun Checkbox() {
+fun Tickbox(ticked : Boolean, onTickedChange : (Boolean) -> Unit) {
+
     Box(Modifier.size(16.dp, 16.dp)
-                .border(1.dp, ColorSchemes.dark.text),
+                .border(1.dp, ColorSchemes.dark.text)
+                .clickable(enabled = true, onClick = { onTickedChange(!ticked); }),
         Alignment.Center
     ) {
-        // TODO: Add tick
+
+        if (ticked) {
+            Icon(R.drawable.tick,  Modifier.size(18.dp));
+        }
     }
 }

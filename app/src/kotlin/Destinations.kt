@@ -1,6 +1,8 @@
 package ezek.ezekstranslator
 
 enum class Destinations {
+    // default (on launch)
+    DEST_SCREEN_NONE,
     // main app views
     DEST_TRANSLATOR_SCREEN,
     DEST_DOWNLOADED_SCREEN,
